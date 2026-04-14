@@ -1,0 +1,49 @@
+server:
+  tomcat:
+    threads:
+      max: 20
+  shutdown: graceful
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  application:
+    name: progressopenedge
+    version: '@project.version@'
+  main:
+    banner-mode: off
+  datasource:
+    url: '${DB_URL}'
+    driver-class-name: com.ddtek.jdbc.openedge.OpenEdgeDriver
+    username: '${DB_USERNAME}'
+    password: '${DB_PASSWORD}'
+    hikari:
+      minimum-idle: 0
+      maximum-pool-size: 3
+      connection-timeout: 3000
+      max-lifetime: 30000
+      idle-timeout: 10000
+      keepalive-time: 10000
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include:
+        - info
+        - health
+        - shutdown
+  endpoint:
+    info:
+      access: read-only
+    health:
+      access: unrestricted
+      probes:
+        enabled: true
+      show-details: never
+    shutdown:
+      access: unrestricted
+    prometheus:
+      access: unrestricted
+    
