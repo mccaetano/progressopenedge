@@ -37,8 +37,8 @@ build/
 !.vscode/extensions.json
 !.vscode/*.code-snippets
 !*.code-workspace
+.env
 
 # Built Visual Studio Code Extensions
 *.vsix
 
-.env
